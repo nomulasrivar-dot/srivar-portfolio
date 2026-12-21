@@ -79,10 +79,8 @@ export function App() {
                 <span className="stamp stamp--coral">ICTCon 2025 Author</span>
               </div>
 
-              <h1 className="hero__name hero__name--serif">
-                Nomula Srivar
-                <br />
-                Reddy.
+              <h1 className="hero__name hero__name--serif hero__name--single">
+                Nomula Srivar Reddy.
               </h1>
 
               <p className="hero__role">

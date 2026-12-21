@@ -19,20 +19,23 @@ export function Navbar() {
       <div className="container navbar__inner">
         <a href="#top" className="navbar__brand" aria-label="Nomula Srivar Reddy home">
           <span className="navbar__mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              {/* Calm horizon arc + upward clarity path + spark — representing purpose, simplicity & growth */}
+              <circle cx="12" cy="12" r="9.5" stroke="#FFFFFF" strokeWidth="1.5" strokeOpacity="0.28" />
               <path
-                d="M12 2.5L20 7.1V16.9L12 21.5L4 16.9V7.1L12 2.5Z"
-                stroke="#C9F200"
+                d="M5.5 15.2C8.2 12.2 11.4 10.6 15.2 9.4C16.5 9 17.6 8.4 18.6 7.5"
+                stroke="#FFFFFF"
                 strokeWidth="2"
-                strokeLinejoin="round"
+                strokeLinecap="round"
               />
-              <circle cx="12" cy="12" r="3" fill="#C9F200" />
               <path
-                d="M12 2.5V9M20 7.1L14.6 10.5M20 16.9L14.6 13.5M12 21.5V15M4 16.9L9.4 13.5M4 7.1L9.4 10.5"
+                d="M12.8 18.2C14.1 15.5 15.7 13.5 18 11.8"
                 stroke="#C9F200"
-                strokeWidth="1.2"
-                strokeOpacity="0.55"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeOpacity="0.85"
               />
+              <circle cx="18.2" cy="6.8" r="2" fill="#C9F200" />
             </svg>
           </span>
           <span className="navbar__brand-text">{PROFILE.name}</span>

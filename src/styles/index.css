@@ -263,19 +263,19 @@ button {
 }
 
 .navbar__mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   background: var(--ink);
   display: grid;
   place-items: center;
   border: 1.5px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--volt);
-  transition: transform 0.16s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .navbar__brand:hover .navbar__mark {
-  transform: rotate(15deg) scale(1.04);
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px rgba(201, 242, 0, 0.35);
 }
 
 .navbar__brand-text {
@@ -382,9 +382,19 @@ button {
   font-family: var(--font-serif);
   font-weight: 400;
   font-style: italic;
-  font-size: clamp(3.35rem, 6.8vw, 5.95rem);
+  font-size: clamp(2.55rem, 4.6vw, 4.55rem);
   letter-spacing: -0.015em;
-  line-height: 0.95;
+  line-height: 1.02;
+}
+
+.hero__name--single {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .hero__name--single {
+    white-space: normal;
+  }
 }
 
 .hero__role {

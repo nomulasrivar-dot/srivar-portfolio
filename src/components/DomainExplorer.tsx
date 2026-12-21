@@ -88,17 +88,24 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
             );
           })}
 
-          {/* center hub */}
+          {/* center hub — minimalist clarity & growth mark */}
           <g aria-hidden="true">
-            <circle cx="300" cy="160" r="24" fill="#171A21" stroke="#C9F200" strokeWidth="1.8" />
+            <circle cx="300" cy="160" r="24" fill="#171A21" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
             <path
-              d="M300 146L312 153V167L300 174L288 167V153L300 146Z"
+              d="M289 166C293.5 161 298.8 158.2 304.8 156.2C306.8 155.5 308.6 154.5 310.2 153"
+              stroke="#FFFFFF"
+              strokeWidth="2.2"
+              strokeLinecap="round"
               fill="none"
-              stroke="#C9F200"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
             />
-            <circle cx="300" cy="160" r="3.5" fill="#C9F200" />
+            <path
+              d="M300.5 170.5C302.8 166.2 305.4 163 309 160.2"
+              stroke="#C9F200"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <circle cx="309.5" cy="151.8" r="2.6" fill="#C9F200" />
           </g>
 
           {/* domain nodes */}
