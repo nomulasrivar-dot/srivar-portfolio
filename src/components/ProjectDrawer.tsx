@@ -156,7 +156,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                   >
                     <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{h.title}</div>
                     <div style={{ marginTop: '0.2rem', fontSize: '0.86rem', color: '#343A42' }}>
-                      {h.detail}
+                      <InlineText text={h.detail} />
                     </div>
                   </div>
                 ))}
@@ -185,7 +185,9 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                           <span className="stamp stamp--volt">{t.chosen}</span>
                         </td>
                         <td style={{ color: '#525963' }}>{t.alternative}</td>
-                        <td style={{ color: '#343A42' }}>{t.why}</td>
+                        <td style={{ color: '#343A42' }}>
+                          <InlineText text={t.why} />
+                        </td>
                       </tr>
                     ))}
                   </tbody>

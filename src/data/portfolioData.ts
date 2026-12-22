@@ -146,14 +146,14 @@ export const DOMAINS: DomainInfo[] = [
     id: 'backend',
     label: 'Backend & Startup Systems',
     shortLabel: 'Backend',
-    tagline: 'APIs, Payments, Dispatch & Enterprise Security',
+    tagline: 'APIs, Concurrency, Payments & Enterprise Security',
     description:
-      'Production Django REST & Flask backends engineered with PostgreSQL, JWT OTP auth, Razorpay webhook verification, nearest-driver dispatch, and RBAC audit trails.',
+      'Production Spring Boot, Django REST & Flask backends engineered with MySQL/PostgreSQL, pessimistic row locking, JWT/RBAC security, Razorpay webhooks, and audit trails.',
     accentHex: '#0F1115',
     accentBg: '#E6F4B8',
     accentText: '#2A3600',
     nodePos: { x: 24, y: 30 },
-    skills: ['Django REST Framework', 'Python / Flask', 'PostgreSQL', 'Redis', 'JWT & RBAC', 'Razorpay Webhooks', 'SQLAlchemy'],
+    skills: ['Java 21 / Spring Boot', 'Django REST Framework', 'Python / Flask', 'PostgreSQL & MySQL', 'Pessimistic Locking', 'JWT & RBAC', 'Redis'],
   },
   {
     id: 'fullstack',
@@ -287,6 +287,134 @@ export const PROJECTS: ProjectItem[] = [
       { title: '0 → 1 App Store Launch', detail: 'Shipped both customer-facing and rider-facing Flutter apps to Google Play and Apple App Store.' },
       { title: 'Reliable Payment Verification', detail: 'Automated Razorpay webhook verification prevents inconsistent order states on dropped mobile networks.' },
       { title: 'Geo-Dispatch Logic', detail: 'Nearest-driver dispatch integrates Google Maps APIs to minimize pickup-to-door time for 10-minute delivery SLAs.' },
+    ],
+  },
+  {
+    id: 'event-ticket-booking',
+    title: 'Event Ticket Booking System',
+    subtitle: 'Concurrency-Safe Backend REST API · Java 21, Spring Boot & MySQL',
+    role: 'Backend Engineer (Individual Project)',
+    period: '2026',
+    year: '2026',
+    type: 'Backend API System',
+    badge: 'ZERO DOUBLE-BOOKING · SPRING BOOT',
+    domains: ['backend'],
+    primaryDomain: 'backend',
+    featured: true,
+    metrics: [
+      { label: '10-Thread Test', value: '1 Win / 9× 409' },
+      { label: 'REST Endpoints', value: '9 APIs' },
+      { label: 'MySQL Schema', value: '4 Linked Tables' },
+    ],
+    techStack: [
+      'Java 21',
+      'Spring Boot 3.4',
+      'Spring Security 6',
+      'Spring Data JPA',
+      'MySQL 8',
+      'JWT (jjwt 0.12)',
+      'BCrypt',
+      'Jakarta Validation',
+      'JUnit 5',
+      'MockMvc',
+      'H2',
+      'Maven',
+    ],
+    links: {
+      github: 'https://github.com/nomulasrivar-dot/Event_Ticket_Booking_System',
+      githubLabel: 'View Repository',
+    },
+    pitch: {
+      recruiter: {
+        summary:
+          'Complete Java 21 & Spring Boot backend REST API for event management and seat booking — engineered to prevent double bookings under heavy parallel traffic with MySQL row locking and JWT security.',
+        bullets: [
+          'Built 9 RESTful APIs across 4 linked MySQL tables (`users`, `events`, `seats`, `bookings`) with foreign keys & indexes.',
+          'Prevented race conditions via `@Transactional` + `PESSIMISTIC_WRITE` (`SELECT ... FOR UPDATE`), verified by a 10-thread test.',
+          'Enforced stateless JWT auth, BCrypt hashing, server-side `USER`/`ADMIN` RBAC, and centralized JSON error handling.',
+        ],
+      },
+      engineering: {
+        summary:
+          'Clean layered backend (`controller` → `service` → `repository` → `database`) using Spring Boot 3.4, Spring Security 6, MySQL 8, and JUnit 5 concurrency/security integration tests.',
+        bullets: [
+          'Serialized simultaneous booking & cancellation requests on the same seat row using `findForUpdate()` (`LockModeType.PESSIMISTIC_WRITE`).',
+          'Hardened RBAC with `SecurityConfig` + server-assigned `USER` role on registration so clients cannot self-escalate to `ADMIN`.',
+          'Verified with `BookingConcurrencyTest` (10 parallel threads → 1 confirmed booking, 9 `SeatAlreadyBookedException` / HTTP 409).',
+        ],
+      },
+      deepdive: {
+        summary:
+          'Eliminates check-then-act race conditions on both booking and cancellation paths using exclusive InnoDB row locks inside single ACID transactions.',
+        bullets: [
+          'Acquires `SELECT ... FOR UPDATE` on `seats` inside `@Transactional`; waiting threads observe `SeatStatus.BOOKED` immediately post-commit.',
+          'Applies the exact same seat row lock on `DELETE /api/bookings/{id}` so releasing a seat cannot race with an incoming booking.',
+          'Eagerly loads lazy event associations inside the transaction boundary and uses `idx_bookings_user_id` & `(seat_id, status)` indexes.',
+        ],
+      },
+    },
+    architecture: {
+      caption: 'Layered Spring Boot 3.4 backend serializing concurrent seat mutations with InnoDB row locks',
+      layers: [
+        { title: 'REST Controllers (9 Endpoints)', items: ['AuthController (Register / Login)', 'EventController (Events / Seats)', 'BookingController (Book / Me / Cancel)'] },
+        { title: 'Security & Validation', items: ['Spring Security 6 Filter Chain', 'JwtAuthenticationFilter (jjwt)', 'Jakarta Validation · GlobalExceptionHandler'] },
+        { title: 'Transactional Service Layer', items: ['AuthService (BCrypt · USER default)', 'EventService (ADMIN catalog)', 'BookingService (@Transactional + lock)'] },
+        { title: 'Persistence (MySQL 8 / H2 Tests)', items: ['SeatRepository (PESSIMISTIC_WRITE)', '4 Tables + Unique & FK Constraints', 'Composite Indexes'] },
+      ],
+      flowNote: 'Both booking and cancellation acquire `SELECT ... FOR UPDATE` on the seat row inside `@Transactional` to guarantee zero double bookings.',
+    },
+    highlights: [
+      { title: '10-Thread Concurrency Proof', detail: '`BookingConcurrencyTest` launches 10 threads via `CountDownLatch` onto the same `VIP-1` seat and asserts exactly 1 `CONFIRMED` booking and 9 `SeatAlreadyBookedException` failures.' },
+      { title: 'Anti-Escalation RBAC', detail: 'Registration ignores any client-supplied `role` field and assigns `USER` server-side; `SecurityAccessTest` verifies `USER` receives `403` on admin endpoints.' },
+      { title: 'Clean Error Contracts', detail: 'Centralized `@RestControllerAdvice` (`GlobalExceptionHandler`) maps domain exceptions (`409`, `403`, `404`, validation errors) to consistent JSON responses.' },
+    ],
+    tradeOffs: [
+      {
+        component: 'Concurrency Control',
+        chosen: 'PESSIMISTIC_WRITE',
+        alternative: 'No Lock / Optimistic Lock',
+        why: 'Acquires `SELECT ... FOR UPDATE` on the contested seat row so losing threads fail predictably with `409 Conflict` instead of double-booking or forcing retry storms on hot seats.',
+      },
+      {
+        component: 'Backend Stack',
+        chosen: 'Java 21 + Spring Boot 3.4',
+        alternative: 'Node / Express',
+        why: 'Strong compile-time typing, mature Spring Security 6 filter chains, declarative `@Transactional` boundaries, and first-class JPA lock annotations.',
+      },
+      {
+        component: 'Test Database',
+        chosen: 'H2 (MySQL Mode)',
+        alternative: 'External MySQL Only',
+        why: 'Keeps `mvn test` fast, isolated, and reproducible in CI while honoring MySQL compatibility syntax and locking semantics.',
+      },
+    ],
+    apiEndpoints: [
+      { method: 'POST', path: '/api/auth/register', note: 'Public · BCrypt hash · always assigns USER role' },
+      { method: 'POST', path: '/api/auth/login', note: 'Public · returns signed Bearer JWT' },
+      { method: 'GET', path: '/api/events', note: 'Public · upcoming events ordered by date' },
+      { method: 'GET', path: '/api/events/{id}/seats', note: 'Public · seats & AVAILABLE/BOOKED status' },
+      { method: 'POST', path: '/api/events', note: 'ADMIN · create new event' },
+      { method: 'POST', path: '/api/events/{id}/seats', note: 'ADMIN · add seats (unique event+seat_number)' },
+      { method: 'POST', path: '/api/bookings', note: 'Auth · row-locked atomic seat booking (409 on race)' },
+      { method: 'GET', path: '/api/bookings/me', note: 'Auth · caller booking history with details' },
+      { method: 'DELETE', path: '/api/bookings/{id}', note: 'Owner · locked cancel & release back to AVAILABLE' },
+    ],
+    interviewQA: [
+      {
+        question: 'How does the system prevent double booking when 10 users click the same seat simultaneously?',
+        answer:
+          '`BookingService.book()` runs inside `@Transactional` and fetches the seat via `seatRepository.findForUpdate(seatId)` annotated with `@Lock(LockModeType.PESSIMISTIC_WRITE)`. MySQL issues `SELECT ... FOR UPDATE`, blocking the other 9 transactions until the first commits `SeatStatus.BOOKED`; waiting callers then read `BOOKED` and receive `409 Conflict` (`SeatAlreadyBookedException`).',
+      },
+      {
+        question: 'Why does cancellation also acquire the seat row lock?',
+        answer:
+          'Locking the same `seats` row inside `cancel()` ensures releasing a seat from `BOOKED` to `AVAILABLE` cannot interleave with a concurrent booking attempt, keeping booking status and seat status strictly consistent.',
+      },
+      {
+        question: 'How do you stop a user from registering themselves as ADMIN?',
+        answer:
+          '`AuthService` always assigns `Role.USER` server-side regardless of any `role` property in the JSON payload. `SecurityAccessTest` explicitly tests that self-registration ignores client-supplied `role: "ADMIN"` and returns `403` on admin routes.',
+      },
     ],
   },
   {
@@ -910,7 +1038,7 @@ export const SKILL_GROUPS = [
   },
   {
     title: 'Backend & APIs',
-    items: ['Node.js', 'Express.js', 'Django REST', 'Flask', 'RESTful APIs', 'JWT & OAuth 2.0', 'RBAC', 'Razorpay Webhooks'],
+    items: ['Java 21', 'Spring Boot 3.4', 'Spring Security 6', 'Spring Data JPA', 'Node.js', 'Express.js', 'Django REST', 'Flask', 'RESTful APIs', 'JWT & OAuth 2.0', 'RBAC', 'Razorpay Webhooks'],
   },
   {
     title: 'Databases & Cloud',
@@ -922,6 +1050,6 @@ export const SKILL_GROUPS = [
   },
   {
     title: 'CS Fundamentals & Tools',
-    items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks', 'Git & GitHub', 'VS Code', 'Jupyter'],
+    items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks', 'JUnit 5 & MockMvc', 'Maven', 'Git & GitHub', 'VS Code', 'Jupyter'],
   },
 ];
