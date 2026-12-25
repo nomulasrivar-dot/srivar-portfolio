@@ -42,7 +42,7 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
       <div className="explorer__canvas-card" aria-label="Interactive engineering domains map">
         <div className="explorer__canvas-bar">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-            <Compass size={14} color="#C6A15B" />
+            <Compass size={14} color="#DAC18A" />
             <span>INTERACTIVE DOMAIN CONSTELLATION — CLICK ANY NODE</span>
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#A0A8B4' }}>
@@ -66,7 +66,7 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
           <rect width="600" height="320" fill="url(#mapGrid)" rx="10" />
 
           {/* decorative orbital rings */}
-          <circle cx="300" cy="160" r="118" fill="none" stroke="rgba(198,161,91,0.18)" strokeDasharray="5 6" className="orbit-spin-slow" />
+          <circle cx="300" cy="160" r="118" fill="none" stroke="rgba(218,193,138,0.18)" strokeDasharray="5 6" className="orbit-spin-slow" />
           <circle cx="300" cy="160" r="68" fill="none" stroke="rgba(255,255,255,0.08)" />
 
           {/* edges connecting domains */}
@@ -81,7 +81,7 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
                 y1={da.nodePos.y * 3.2}
                 x2={db.nodePos.x * 6}
                 y2={db.nodePos.y * 3.2}
-                stroke={active ? '#C6A15B' : 'rgba(245,241,232,0.18)'}
+                stroke={active ? '#DAC18A' : 'rgba(245,241,232,0.18)'}
                 strokeWidth={active ? 2.2 : 1.2}
                 strokeDasharray={active ? '8 6' : '4 4'}
                 className={active ? 'edge-flow' : undefined}
@@ -101,12 +101,12 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
             />
             <path
               d="M300.5 170.5C302.8 166.2 305.4 163 309 160.2"
-              stroke="#C6A15B"
+              stroke="#DAC18A"
               strokeWidth="1.8"
               strokeLinecap="round"
               fill="none"
             />
-            <circle cx="309.5" cy="151.8" r="2.6" fill="#C6A15B" />
+            <circle cx="309.5" cy="151.8" r="2.6" fill="#DAC18A" />
           </g>
 
           {/* domain nodes */}
@@ -133,15 +133,15 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
               >
                 {isSelected && (
                   <>
-                    <circle cx={x} cy={y} r="36" fill="rgba(198,161,91,0.16)" stroke="#C6A15B" strokeWidth="1.6" />
-                    <circle cx={x} cy={y} r="36" fill="none" stroke="#C6A15B" strokeWidth="1.4" className="node-pulse" />
+                    <circle cx={x} cy={y} r="36" fill="rgba(218,193,138,0.16)" stroke="#DAC18A" strokeWidth="1.6" />
+                    <circle cx={x} cy={y} r="36" fill="none" stroke="#DAC18A" strokeWidth="1.4" className="node-pulse" />
                   </>
                 )}
                 <circle
                   cx={x}
                   cy={y}
                   r="25"
-                  fill={isSelected ? '#C6A15B' : '#1D2228'}
+                  fill={isSelected ? '#DAC18A' : '#1D2228'}
                   stroke={isSelected ? '#F5F1E8' : '#666E7A'}
                   strokeWidth="1.8"
                 />
@@ -176,7 +176,7 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
                   height="22"
                   rx="11"
                   fill={isSelected ? '#FFFFFF' : '#171A21'}
-                  stroke={isSelected ? '#C6A15B' : '#3A414C'}
+                  stroke={isSelected ? '#DAC18A' : '#3A414C'}
                   strokeWidth="1.2"
                 />
                 <text

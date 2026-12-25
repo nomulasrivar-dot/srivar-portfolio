@@ -101,12 +101,12 @@ export function WelcomeCurtain({ onComplete }: WelcomeCurtainProps) {
             />
             <path
               d="M12.8 18.2C14.1 15.5 15.7 13.5 18 11.8"
-              stroke="#C6A15B"
+              stroke="#DAC18A"
               strokeWidth="1.6"
               strokeLinecap="round"
               className="curtain__draw-volt"
             />
-            <circle cx="18.2" cy="6.8" r="2" fill="#C6A15B" className="curtain__spark" />
+            <circle cx="18.2" cy="6.8" r="2" fill="#DAC18A" className="curtain__spark" />
           </svg>
         </div>
 
