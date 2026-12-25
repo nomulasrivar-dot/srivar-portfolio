@@ -728,53 +728,54 @@ export const PROJECTS: ProjectItem[] = [
     primaryDomain: 'aiml',
     featured: true,
     metrics: [
-      { label: 'Vector DB', value: 'Qdrant' },
-      { label: 'Reranker', value: 'Cross-Encoder' },
-      { label: 'Caching Layer', value: 'Redis' },
+      { label: 'Retrieval', value: 'Dense + SPLADE' },
+      { label: 'Reranker', value: 'ms-marco MiniLM' },
+      { label: 'Cache / API', value: 'Redis · FastAPI' },
     ],
-    techStack: ['Python', 'Hugging Face', 'LangChain', 'Qdrant', 'Cross-Encoder', 'Redis', 'React.js'],
+    techStack: ['Python', 'LangChain', 'Hugging Face', 'SPLADE', 'Qdrant', 'Cross-Encoder', 'Redis', 'FastAPI', 'Docker', 'React.js'],
     links: {
-      github: 'https://github.com/nomulasrivar-dot',
-      githubLabel: 'GitHub Profile',
+      github: 'https://github.com/nomulasrivar-dot/Semantic-Search-Engine',
+      githubLabel: 'View Repository',
       paperNote: 'Built during Sourcesys Internship, Bengaluru',
     },
     pitch: {
       recruiter: {
         summary:
-          'Built a production-style semantic search application during my Sourcesys Data Science Internship that retrieves contextually accurate answers from large unstructured document collections.',
+          'Built a production-style hybrid semantic search engine during my Sourcesys Data Science Internship combining dense embeddings, sparse keyword matching, cross-encoder reranking, and Redis caching.',
         bullets: [
-          'Combined Hugging Face embeddings, LangChain orchestration, and Qdrant vector database.',
-          'Added Cross-Encoder reranking and Redis caching to improve relevance while lowering query latency.',
-          'Built an interactive React.js search interface integrated end-to-end with the retrieval pipeline.',
+          'Combined `BAAI/bge-base-en-v1.5` (768-dim) dense + `SPLADE` sparse embeddings in Qdrant with RRF fusion.',
+          'Added `ms-marco-MiniLM-L-6-v2` Cross-Encoder reranking and Redis caching (1h TTL) for sharper, faster results.',
+          'Served via FastAPI (`/search`, `/ingest`, `/health`) with Dockerized Qdrant/Redis and an interactive React.js UI.',
         ],
       },
       engineering: {
         summary:
-          'Two-stage hybrid retrieval architecture: fast dense vector candidate fetch from Qdrant followed by high-precision Cross-Encoder reranking and Redis cache lookup.',
+          'Multi-stage hybrid retrieval pipeline: document cleaning & 512-char chunking (`RecursiveCharacterTextSplitter`) → dual dense+sparse Qdrant RRF search → Cross-Encoder reranking → Redis TTL cache.',
         bullets: [
-          'Embedded large unstructured corpora using Hugging Face transformer models indexed inside Qdrant.',
-          'Layered Redis caching in front of repeated semantic queries to reduce average response latency.',
-          'Connected the backend pipeline to a responsive React.js interface for real-time context-aware search.',
+          'Indexed dual embeddings (`BAAI/bge-base-en-v1.5` + `prithivida/Splade_PP_en_v1`) in a Qdrant hybrid collection.',
+          'Applied Reciprocal Rank Fusion (RRF) and `cross-encoder/ms-marco-MiniLM-L-6-v2` reranking for high-precision top-K ranking.',
+          'Layered Redis caching (1-hour TTL) behind FastAPI REST endpoints (`/search`, `/ingest`, `/health`).',
         ],
       },
       deepdive: {
         summary:
-          'Balances bi-encoder recall speed against cross-encoder pairwise scoring accuracy, avoiding heavy inference cost on hot queries via Redis.',
+          'Balances dense semantic recall, exact lexical SPLADE matching, and pairwise cross-encoder precision while offloading repeat queries to Redis.',
         bullets: [
-          'Bi-encoder embeddings scale sub-linearly in Qdrant for initial candidate retrieval.',
+          'Bi-encoder + SPLADE RRF fusion catches both paraphrased concepts and exact domain acronyms missed by dense-only search.',
           'Cross-Encoder scores `(query, chunk)` pairs jointly for sharper top-K semantic ranking.',
-          'Production-ready React.js UI surfaces ranked passages cleanly with low perceived latency.',
+          'Dockerized Qdrant and Redis services integrate cleanly behind FastAPI with Uvicorn.',
         ],
       },
     },
     architecture: {
-      caption: 'Two-stage hybrid retrieval pipeline with caching and interactive search UI',
+      caption: 'Dual-embedding hybrid retrieval pipeline with RRF fusion, reranking, and caching',
       layers: [
-        { title: 'Frontend Client', items: ['React.js Interactive Search UI'] },
-        { title: 'Orchestration & Cache', items: ['LangChain Pipeline', 'Redis Query Cache'] },
-        { title: 'Retrieval & Ranking', items: ['Hugging Face Embeddings', 'Qdrant Vector DB', 'Cross-Encoder Reranker'] },
+        { title: 'Ingestion & Chunking', items: ['Document Cleaning', 'RecursiveCharacterTextSplitter (512 chars)'] },
+        { title: 'Dual Embeddings & Storage', items: ['BAAI/bge-base-en-v1.5 (768-dim)', 'SPLADE Sparse (fastembed)', 'Qdrant Hybrid Collection'] },
+        { title: 'Ranking & Cache', items: ['RRF Fusion (Dense + Sparse)', 'cross-encoder/ms-marco-MiniLM-L-6-v2', 'Redis Cache (1h TTL)'] },
+        { title: 'API & Client', items: ['FastAPI (/search, /ingest, /health)', 'Interactive React.js UI'] },
       ],
-      flowNote: 'Cache hits return immediately; misses retrieve candidates from Qdrant and rerank before caching.',
+      flowNote: 'Cache hits return straight from Redis; misses fuse dense + sparse Qdrant hits, rerank via Cross-Encoder, and cache for 1 hour.',
     },
   },
   {
@@ -790,49 +791,59 @@ export const PROJECTS: ProjectItem[] = [
     primaryDomain: 'aiml',
     featured: true,
     metrics: [
-      { label: 'Venue', value: 'ICTCon 2025' },
-      { label: 'Backbones Tested', value: '3 CNN Families' },
-      { label: 'Framework', value: 'PyTorch' },
+      { label: 'Dice Score', value: '0.9329' },
+      { label: 'IoU Score', value: '0.8492' },
+      { label: 'Accuracy', value: '96.86%' },
     ],
-    techStack: ['PyTorch', 'Deep Learning', 'DenseUNet', 'Attention Gates', 'EfficientNet-B0', 'EfficientNetV2-B0', 'MobileNetV2'],
+    techStack: ['PyTorch', 'DenseNet121', 'Spatial Attention', 'BCE + Dice Loss', 'MobileNetV2', 'EfficientNetV2-B0', 'ResNet50/101'],
     links: {
-      github: 'https://github.com/nomulasrivar-dot',
-      githubLabel: 'GitHub Profile',
+      github: 'https://github.com/nomulasrivar-dot/ResDenseAtt-UNet-Dental-Segmentation',
+      githubLabel: 'View Repository',
       paperNote: 'Accepted & Published at ICTCon Conference 2025',
     },
     pitch: {
       recruiter: {
         summary:
-          'Co-authored and published a peer-reviewed deep learning paper at ICTCon 2025 introducing an attention-enhanced DenseUNet architecture for accurate dental X-ray segmentation.',
+          'Co-authored and published a peer-reviewed deep learning paper at ICTCon 2025 achieving **0.9329 Dice** and **0.8492 IoU** on panoramic dental X-ray segmentation (Tufts Dental Dataset, ~1,000 radiographs).',
         bullets: [
-          'Designed ResDenseAtt-UNet combining residual, dense, and attention mechanisms for medical imaging.',
-          'Benchmarked EfficientNet-B0, EfficientNetV2-B0, and MobileNetV2 backbones systematically.',
-          'Published at ICTCon 2025 conference proceedings.',
+          'Combined pretrained DenseNet121 encoder, Spatial Attention Gates, and residual decoder blocks in PyTorch.',
+          'Benchmarked 5 CNN backbones (DenseNet121, MobileNetV2, EfficientNetV2-B0, ResNet50, ResNet101) and 3 attention modules.',
+          'Evaluated 8 loss functions — `BCE + Dice` outperformed Focal, Tversky, and Boundary losses.',
         ],
       },
       engineering: {
         summary:
-          'Medical image segmentation model built in PyTorch with custom preprocessing, augmentation pipelines, and multi-backbone ablation comparisons.',
+          'PyTorch medical image segmentation pipeline (`256×256×1`, Adam `lr=1e-4`, batch size 8, 30 epochs) with progressive dropout (`0.3 → 0.2 → 0.0`) and systematic ablation studies.',
         bullets: [
-          'Combined dense feature reuse with residual skip paths and attention gates to focus on fine dental boundary regions.',
-          'Standardized training/evaluation pipelines across EfficientNet-B0, EfficientNetV2-B0, and MobileNetV2.',
-          'Engineered custom preprocessing and augmentation routines to strengthen generalization on noisy radiographs.',
+          'Spatial Attention outperformed CBAM (0.9168 Dice) and Criss-Cross (0.9178 Dice), reaching **0.9329 Dice** / **0.8492 IoU**.',
+          'DenseNet121 topped all 5 backbones (`0.9179 Dice`, `0.9785 Acc`) ahead of MobileNetV2 (`0.8992`) and EfficientNetV2-B0 (`0.8990`).',
+          'Implemented `BCE + Dice Loss` (`0.8496 Dice` in loss ablation) to handle tooth-vs-background class imbalance.',
         ],
       },
       deepdive: {
         summary:
-          'Addresses class boundary ambiguity and low contrast in dental X-rays by pairing multi-scale dense connections with attention-weighted skip gating.',
+          'Solves low-contrast dental radiograph boundary ambiguity via dense multi-scale reuse, attention-gated skip suppression, and combined region + pixel loss optimization.',
         bullets: [
-          'Evaluated trade-offs between lightweight inference (MobileNetV2) and higher-capacity feature extractors (EfficientNetV2-B0).',
-          'Mitigated overfitting across finite medical imaging datasets through targeted radiographic augmentations.',
+          'Transposed-conv residual decoder blocks preserve fine tooth boundaries while progressive dropout limits overfitting on ~1,000 scans.',
+          'Clean CLI training script (`src/train.py`) enables reproducible training on any paired image/mask dataset.',
         ],
       },
+    },
+    architecture: {
+      caption: 'ResDenseAtt-UNet architecture trained on Tufts Dental Dataset (~1,000 radiographs)',
+      layers: [
+        { title: 'Input & Encoder', items: ['256×256×1 Dental X-Ray', 'Pretrained DenseNet121 (ImageNet)'] },
+        { title: 'Skip Connections', items: ['Spatial Attention Gates', 'Background Noise Suppression'] },
+        { title: 'Decoder & Output', items: ['Transposed Conv + Residual Blocks', 'Progressive Dropout (0.3→0.2→0.0)', '1×1 Binary Mask Head'] },
+        { title: 'Training Objective', items: ['BCE + Dice Loss', 'Adam (lr=0.0001) · 30 Epochs'] },
+      ],
+      flowNote: 'Spatial Attention (0.9329 Dice, 0.8492 IoU) outperformed CBAM and Criss-Cross attention on DenseNet121.',
     },
   },
   {
     id: 'paris-olympics-nlp',
     title: 'Sentiment Analysis — Paris 2024 Olympics',
-    subtitle: 'NLP & Text Mining on Large-Scale Social Media Reactions',
+    subtitle: 'NLP & Text Mining on Public Social Media Reactions (eWOM)',
     role: 'Data Science & NLP Developer',
     period: '2025',
     year: '2025',
@@ -842,37 +853,38 @@ export const PROJECTS: ProjectItem[] = [
     primaryDomain: 'aiml',
     featured: false,
     metrics: [
-      { label: 'Classes', value: 'Pos / Neu / Neg' },
-      { label: 'Techniques', value: 'NER + Clustering' },
-      { label: 'Stack', value: 'Python NLP' },
+      { label: 'Sentiment', value: 'NLTK VADER' },
+      { label: 'Clustering', value: 'K-Means + TF-IDF' },
+      { label: 'Sports', value: 'Archery / Badminton / Boxing' },
     ],
-    techStack: ['Python', 'NLP', 'Bag-of-Words', 'N-grams', 'Named Entity Recognition', 'Clustering', 'Matplotlib / Seaborn'],
+    techStack: ['Python', 'NLTK VADER', 'WordNet', 'Bag-of-Words', 'N-grams', 'NER', 'TF-IDF', 'K-Means', 'Scikit-learn', 'Seaborn'],
     links: {
-      github: 'https://github.com/nomulasrivar-dot',
-      githubLabel: 'GitHub Profile',
+      github: 'https://github.com/nomulasrivar-dot/Paris-2024-Sentiment-Analysis',
+      githubLabel: 'View Repository',
     },
     pitch: {
       recruiter: {
         summary:
-          'Analyzed large-scale social media reactions to the Paris 2024 Olympics, classifying comments into positive, neutral, and negative sentiment and surfacing trending public opinion clusters.',
+          'Decoded public opinion (eWOM) around the Paris 2024 Olympics across archery, badminton, and boxing using VADER sentiment classification, entity extraction, and topic clustering.',
         bullets: [
-          'Built end-to-end sentiment classification across positive, neutral, and negative classes.',
-          'Used NER, N-grams, and clustering to uncover athletes, events, and themes driving conversation.',
+          'Built modular pipeline (`preprocess.py`, `sentiment.py`, `text_mining.py`, `run_analysis.py`) with sport-level CLI filtering.',
+          'Classified comments into `positive`, `neutral`, and `negative` sentiment using NLTK VADER with confusion-matrix evaluation.',
+          'Extracted athletes, events, and themes using Bag-of-Words, N-grams, NER, and K-Means clustering.',
         ],
       },
       engineering: {
         summary:
-          'Exploratory text mining pipeline combining Bag-of-Words, N-gram phrase extraction, Named Entity Recognition, and unsupervised clustering.',
+          'Modular Python NLP pipeline handling URL/noise cleaning, WordNet lemmatization, VADER polarity scoring, NE Chunking, and TF-IDF K-Means clustering.',
         bullets: [
-          'Cleaned noisy social media text and extracted entity/topic signals with NER and N-gram analysis.',
-          'Visualized sentiment distribution shifts and topic clusters across large comment volumes.',
+          'Separated preprocessing, sentiment scoring, and text-mining modules behind a reproducible CLI (`src/run_analysis.py --sport`).',
+          'Combined `CountVectorizer` / N-grams and NLTK NE Chunker to surface high-signal entities and public opinion themes.',
         ],
       },
       deepdive: {
         summary:
-          'Multi-method NLP workflow correlating lexical features (BoW / N-grams) with entity extraction and clustering to separate event-level sentiment spikes from baseline chatter.',
+          'Pairs lexicon-based VADER scoring with unsupervised TF-IDF K-Means clustering and NER to explain *why* polarity spikes around specific athletes or matches.',
         bullets: [
-          'Supports drill-down from aggregate polarity down to named entities and topic clusters.',
+          'Supports arbitrary Olympics comment CSVs with optional ground-truth evaluation metrics and confusion matrices.',
         ],
       },
     },
@@ -880,49 +892,107 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'spoken-confidence-ml',
     title: 'Assessing Confidence for Spoken Answers (ML)',
-    subtitle: 'Classical ML Benchmark · 91% Accuracy with SVM + TF-IDF',
+    subtitle: '3-Class NLP Benchmark · BERT + XGBoost (77.94% Acc / 0.77 F1)',
     role: 'Machine Learning Engineer',
     period: '2024',
     year: '2024',
     type: 'ML Project',
-    badge: '91% ACCURACY (SVM)',
+    badge: '77.94% ACC · BERT + XGBOOST',
     domains: ['aiml', 'research'],
     primaryDomain: 'aiml',
     featured: false,
     metrics: [
-      { label: 'Best Accuracy', value: '91%' },
-      { label: 'Winning Model', value: 'SVM + TF-IDF' },
-      { label: 'Models Benchmarked', value: '4 Classifiers' },
+      { label: 'Best Accuracy', value: '77.94%' },
+      { label: 'Best F1 Score', value: '0.7704' },
+      { label: 'Dataset', value: '452 Q&A Rows' },
     ],
-    techStack: ['Python', 'Scikit-learn', 'TF-IDF', 'SVM', 'Random Forest', 'XGBoost', 'AdaBoost', 'Pandas'],
+    techStack: ['Python', 'Scikit-learn', 'BERT (768-dim)', 'GloVe', 'TF-IDF', 'XGBoost', 'LightGBM', 'SVM', 'Random Forest', 'AdaBoost'],
     links: {
-      github: 'https://github.com/nomulasrivar-dot',
-      githubLabel: 'GitHub Profile',
+      github: 'https://github.com/nomulasrivar-dot/Spoken-Answer-Confidence-ML',
+      githubLabel: 'View Repository',
     },
     pitch: {
       recruiter: {
         summary:
-          'Built a machine learning classifier to detect speaker confidence directly from transcribed answers, benchmarking four models and achieving 91% accuracy with SVM.',
+          'Built a 3-class ML pipeline classifying speaker confidence (`-1`, `0`, `1`) from 452 transcribed interview answers — comparing TF-IDF, GloVe, and 768-dim BERT embeddings across 6 classifiers.',
         bullets: [
-          'Benchmarked SVM, Random Forest, XGBoost, and AdaBoost on TF-IDF text representations.',
-          'Achieved 91% classification accuracy with the tuned SVM model.',
+          'Achieved **77.94% accuracy** and **0.7704 F1** using **768-dim BERT embeddings + XGBoost** (ahead of RF 77.21% & LightGBM 75.74%).',
+          'Benchmarked TF-IDF + 5-fold `GridSearchCV` linear SVM (`71.43%` acc), AdaBoost (`68.13%`), and GloVe embeddings.',
         ],
       },
       engineering: {
         summary:
-          'End-to-end Scikit-learn experimentation pipeline comparing linear margin classifiers against tree-based ensembles on sparse high-dimensional TF-IDF matrices.',
+          'Reproducible notebook benchmark comparing 3 feature representations (`TF-IDF`, `GloVe`, `BERT 768-dim`) across 6 model families (`XGBoost`, `Random Forest`, `LightGBM`, `SVM`, `AdaBoost`, `Decision Tree`).',
         bullets: [
-          'Built reproducible feature extraction and cross-model evaluation benchmarks.',
-          'Demonstrated SVM’s margin strength over ensemble trees on sparse text vectors.',
+          'Dense contextual BERT embeddings lifted XGBoost accuracy from `68.13%` (TF-IDF baseline) to `77.94%` (`+9.81%`).',
+          '5-fold `GridSearchCV` tuned linear SVM (`C=1`) jumped from `59.34%` baseline to `71.43%` accuracy on sparse TF-IDF vectors.',
         ],
       },
       deepdive: {
         summary:
-          'Systematic comparison showing why linear/kernel margin methods outperform axis-aligned tree splits on high-dimensional, sparse TF-IDF linguistic cues.',
+          'Demonstrates how contextual transformer embeddings capture hedging, certainty, and phrasing nuances that lexical BoW/TF-IDF features miss on short interview answers.',
         bullets: [
-          'Evaluated across SVM, Random Forest, XGBoost, and AdaBoost with consistent feature splits.',
+          'Evaluated across 452 labeled Q&A transcripts (`transcript_output_qna.csv`) with consistent accuracy & F1 tracking.',
         ],
       },
+    },
+  },
+  {
+    id: 'hostel-management',
+    title: 'Hostel Management System',
+    subtitle: 'Centralized Admin Web App · Java, MySQL & HTML/CSS/JS',
+    role: 'Full-Stack / Backend Developer',
+    period: '2024',
+    year: '2024',
+    type: 'Web & Database App',
+    badge: 'JAVA + MYSQL CRUD',
+    domains: ['backend', 'fullstack'],
+    primaryDomain: 'backend',
+    featured: false,
+    metrics: [
+      { label: 'Core Flows', value: 'Students / Rooms / Fees' },
+      { label: 'Room Locking', value: 'FOR UPDATE' },
+      { label: 'Stack', value: 'Java · JDBC · MySQL' },
+    ],
+    techStack: ['Java', 'JDBC', 'MySQL', 'SQL', 'HTML5', 'CSS3', 'Vanilla JavaScript'],
+    links: {
+      github: 'https://github.com/nomulasrivar-dot/Hostel-Management-System',
+      githubLabel: 'View Repository',
+    },
+    pitch: {
+      recruiter: {
+        summary:
+          'Centralized hostel administration web application built with Java, MySQL, HTML, CSS, and JavaScript to manage student records, room allocations, and fee payments.',
+        bullets: [
+          'Implemented student CRUD linked to departments, study year, and assigned hostel rooms.',
+          'Added transactional `FOR UPDATE` room-capacity checks to prevent over-allocating rooms.',
+          'Built automatic fee status transitions (`PENDING` → `PARTIAL` → `PAID`) and a clean admin dashboard.',
+        ],
+      },
+      engineering: {
+        summary:
+          'Lightweight Java HTTP server (`com.sun.net.httpserver` + JDBC) structured into clean `model` and `dao` layers (`StudentDao`, `RoomDao`, `FeeDao`) backed by MySQL.',
+        bullets: [
+          'Used JDBC transactions with `SELECT ... FOR UPDATE` when allocating rooms to preserve capacity invariants.',
+          'Served a responsive HTML5/CSS3/JS admin dashboard showing live occupancy counts and fee tables.',
+        ],
+      },
+      deepdive: {
+        summary:
+          'Zero-framework relational web application emphasizing direct SQL control, DAO abstraction, and atomic capacity/payment updates.',
+        bullets: [
+          'Separated `DatabaseConnection`, `model` (`Student`, `Room`, `FeePayment`), and `dao` layers with `sql/schema.sql`.',
+        ],
+      },
+    },
+    architecture: {
+      caption: 'Lightweight Java + JDBC hostel administration app with transactional MySQL DAO layer',
+      layers: [
+        { title: 'Admin Web UI', items: ['HTML5 / CSS3 / Vanilla JS', 'Live Occupancy & Fee Tables'] },
+        { title: 'Java HTTP Server', items: ['HostelServer (com.sun.net.httpserver)', 'Model Layer (Student, Room, FeePayment)'] },
+        { title: 'DAO & Persistence', items: ['StudentDao · RoomDao · FeeDao', 'JDBC + MySQL (FOR UPDATE Capacity Check)'] },
+      ],
+      flowNote: 'Room allocations lock the target room row via `FOR UPDATE`, and fee payments auto-transition `PENDING → PARTIAL → PAID`.',
     },
   },
 ];
