@@ -101,12 +101,12 @@ export function WelcomeCurtain({ onComplete }: WelcomeCurtainProps) {
             />
             <path
               d="M12.8 18.2C14.1 15.5 15.7 13.5 18 11.8"
-              stroke="#C9F200"
+              stroke="#C6A15B"
               strokeWidth="1.6"
               strokeLinecap="round"
               className="curtain__draw-volt"
             />
-            <circle cx="18.2" cy="6.8" r="2" fill="#C9F200" className="curtain__spark" />
+            <circle cx="18.2" cy="6.8" r="2" fill="#C6A15B" className="curtain__spark" />
           </svg>
         </div>
 
@@ -116,7 +116,7 @@ export function WelcomeCurtain({ onComplete }: WelcomeCurtainProps) {
         </h2>
         <div className="curtain__sig-wrap" aria-hidden="true">
           <img
-            src="./signature-volt.png"
+            src="./signature-gold.png"
             alt=""
             className="curtain__sig-img"
             draggable={false}

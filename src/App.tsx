@@ -510,7 +510,7 @@ export function App() {
 
                 <div className="contact-sig-row">
                   <img
-                    src="./signature-volt.png"
+                    src="./signature-gold.png"
                     alt="Nomula Srivar Reddy signature"
                     className="contact-sig-img"
                     draggable={false}

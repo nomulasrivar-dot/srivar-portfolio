@@ -60,12 +60,12 @@ export function Navbar() {
               />
               <path
                 d="M12.8 18.2C14.1 15.5 15.7 13.5 18 11.8"
-                stroke="#C9F200"
+                stroke="#C6A15B"
                 strokeWidth="1.6"
                 strokeLinecap="round"
-                strokeOpacity="0.85"
+                strokeOpacity="0.92"
               />
-              <circle cx="18.2" cy="6.8" r="2" fill="#C9F200" />
+              <circle cx="18.2" cy="6.8" r="2" fill="#C6A15B" />
             </svg>
           </span>
           <span className="navbar__brand-text">{PROFILE.name}</span>

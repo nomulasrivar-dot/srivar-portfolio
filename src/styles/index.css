@@ -8,31 +8,31 @@
    ============================================================================ */
 
 :root {
-  --bg-paper: #f6f5f1;
-  --bg-paper-alt: #efede6;
-  --surface: #ffffff;
-  --surface-tint: #faf9f5;
-  --ink: #0f1115;
-  --ink-secondary: #343a42;
-  --ink-muted: #525963;
-  --border: #d7d4ca;
-  --border-strong: #1b1f26;
-  --grid-line: rgba(15, 17, 21, 0.055);
+  --bg-paper: #f5f1e8;
+  --bg-paper-alt: #ebe6da;
+  --surface: #fdfcfa;
+  --surface-tint: #f7f4ec;
+  --ink: #131619;
+  --ink-secondary: #3b4046;
+  --ink-muted: #5a6066;
+  --border: #d4cdc0;
+  --border-strong: #23282e;
+  --grid-line: rgba(19, 22, 25, 0.045);
 
-  --obsidian: #0f1115;
-  --obsidian-card: #171a21;
-  --obsidian-border: #2c313b;
+  --obsidian: #131619;
+  --obsidian-card: #1b1f24;
+  --obsidian-border: #2f353d;
   --obsidian-ink: #ffffff;
-  --obsidian-secondary: #d4d8df;
-  --obsidian-muted: #a0a8b4;
+  --obsidian-secondary: #d6d2c8;
+  --obsidian-muted: #9f9c94;
 
-  --volt: #c9f200;
-  --volt-hover: #b8df00;
-  --volt-ink: #0f1115;
-  --volt-soft: #e9f5b3;
-  --volt-dark-text: #364500;
-  --coral: #d13f32;
-  --coral-soft: #fde8e5;
+  --volt: #c6a15b;
+  --volt-hover: #d4b270;
+  --volt-ink: #131619;
+  --volt-soft: #f1e8d5;
+  --volt-dark-text: #6e521c;
+  --coral: #1f4037;
+  --coral-soft: #e3ece8;
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
@@ -166,7 +166,7 @@ button {
 .stamp--coral {
   background: var(--coral-soft);
   border-color: var(--coral);
-  color: #8f1d13;
+  color: #17332c;
 }
 
 .stamp--dark {
@@ -275,7 +275,7 @@ button {
 
 .navbar__brand:hover .navbar__mark {
   transform: scale(1.06);
-  box-shadow: 0 0 0 3px rgba(201, 242, 0, 0.35);
+  box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.35);
 }
 
 .navbar__brand-text {
@@ -527,8 +527,8 @@ button {
   margin-top: 0.95rem;
   padding: 0.78rem 0.9rem;
   border-radius: var(--radius-sm);
-  background: rgba(201, 242, 0, 0.08);
-  border: 1px solid rgba(201, 242, 0, 0.35);
+  background: rgba(198, 161, 91, 0.08);
+  border: 1px solid rgba(198, 161, 91, 0.35);
 }
 
 .dossier__edu-label {
@@ -818,7 +818,7 @@ button {
 }
 
 .domain-chip--active .domain-chip__count {
-  background: rgba(201, 242, 0, 0.2);
+  background: rgba(198, 161, 91, 0.2);
   color: var(--volt);
 }
 
@@ -1526,7 +1526,7 @@ button {
 .scroll-progress__bar {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--ink) 0%, #586c00 45%, var(--volt) 100%);
+  background: linear-gradient(90deg, var(--ink) 0%, #7a5c22 45%, var(--volt) 100%);
   transform-origin: left center;
   transform: scaleX(0);
   will-change: transform;
@@ -1539,7 +1539,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: #0b0d11;
+  background: #101316;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -1563,7 +1563,7 @@ button {
   position: absolute;
   inset: -20%;
   background:
-    radial-gradient(circle at 50% 42%, rgba(201, 242, 0, 0.14), transparent 44%),
+    radial-gradient(circle at 50% 42%, rgba(198, 161, 91, 0.14), transparent 44%),
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 100% 100%, 42px 42px, 42px 42px;
@@ -1711,7 +1711,7 @@ button {
   height: 100%;
   background: var(--volt);
   transition: width 0.08s linear;
-  box-shadow: 0 0 12px rgba(201, 242, 0, 0.7);
+  box-shadow: 0 0 12px rgba(198, 161, 91, 0.7);
 }
 
 .curtain__bottom-meta {
@@ -1862,7 +1862,7 @@ button {
   inset: 0;
   background: radial-gradient(
     360px circle at var(--mx, -50%) var(--my, -50%),
-    rgba(201, 242, 0, 0.2),
+    rgba(198, 161, 91, 0.2),
     transparent 58%
   );
   opacity: 0;
@@ -1897,7 +1897,7 @@ button {
   inset: 0;
   background: radial-gradient(
     320px circle at var(--mx, -50%) var(--my, -50%),
-    rgba(201, 242, 0, 0.14),
+    rgba(198, 161, 91, 0.14),
     transparent 60%
   );
   opacity: 0;
@@ -1992,10 +1992,10 @@ button {
 
 @keyframes livePulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(201, 242, 0, 0.6);
+    box-shadow: 0 0 0 0 rgba(198, 161, 91, 0.6);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(201, 242, 0, 0);
+    box-shadow: 0 0 0 6px rgba(198, 161, 91, 0);
   }
 }
 
@@ -2083,7 +2083,7 @@ button {
 }
 
 .section-watermark--dark {
-  color: rgba(201, 242, 0, 0.06);
+  color: rgba(198, 161, 91, 0.06);
 }
 
 .section--relative > .container {
@@ -2380,10 +2380,10 @@ button {
 .exp-spine__fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, var(--volt) 0%, #98be00 100%);
+  background: linear-gradient(180deg, var(--volt) 0%, #8f6f33 100%);
   transform-origin: top center;
   transform: scaleY(0);
-  box-shadow: 0 0 12px rgba(201, 242, 0, 0.45);
+  box-shadow: 0 0 12px rgba(198, 161, 91, 0.45);
   will-change: transform;
 }
 
@@ -2410,7 +2410,7 @@ button {
   border-radius: 50%;
   background: var(--obsidian);
   border: 2.5px solid var(--volt);
-  box-shadow: 0 0 0 4px rgba(201, 242, 0, 0.14);
+  box-shadow: 0 0 0 4px rgba(198, 161, 91, 0.14);
 }
 
 .exp-entry__left {
@@ -2865,10 +2865,10 @@ button {
 }
 
 .deck-card--dark {
-  background: #0f1115;
+  background: #131619;
   color: #ffffff;
-  border: 1.5px solid #262b35;
-  box-shadow: 0 24px 60px rgba(15, 17, 21, 0.28), 0 0 0 1px rgba(201, 242, 0, 0.08);
+  border: 1.5px solid #2d333c;
+  box-shadow: 0 24px 60px rgba(15, 17, 21, 0.28), 0 0 0 1px rgba(198, 161, 91, 0.08);
 }
 
 .deck-card--light {
@@ -2892,7 +2892,7 @@ button {
 }
 
 .deck-card--dark .deck-card__wm {
-  color: rgba(201, 242, 0, 0.065);
+  color: rgba(198, 161, 91, 0.065);
 }
 
 .deck-card--light .deck-card__wm {
@@ -2900,9 +2900,9 @@ button {
 }
 
 .stamp--dark-coral {
-  background: rgba(209, 63, 50, 0.2);
-  border-color: #f87171;
-  color: #fecaca;
+  background: rgba(31, 64, 55, 0.45);
+  border-color: #8eb3a5;
+  color: #dcece6;
 }
 
 .deck-card__top {
@@ -3006,8 +3006,8 @@ button {
 }
 
 .deck-card--dark .deck-card__metrics {
-  background: #171a21;
-  border: 1px solid #2c313b;
+  background: #1b1f24;
+  border: 1px solid #2f353d;
 }
 
 .deck-card--light .deck-card__metrics {
@@ -3097,7 +3097,7 @@ button {
   display: block;
   clip-path: inset(0 100% 0 0);
   animation: sigSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
-  filter: drop-shadow(0 0 10px rgba(201, 242, 0, 0.32));
+  filter: drop-shadow(0 0 10px rgba(198, 161, 91, 0.32));
 }
 
 @keyframes sigSweep {
