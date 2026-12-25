@@ -3,7 +3,6 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Award,
-  BookOpen,
   Check,
   Copy,
   Github,
@@ -16,7 +15,6 @@ import {
 import {
   ACHIEVEMENTS,
   DOMAINS,
-  EXPERIENCES,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
@@ -27,7 +25,8 @@ import { Navbar } from './components/Navbar';
 import { WelcomeCurtain } from './components/WelcomeCurtain';
 import { DomainMarquee } from './components/DomainMarquee';
 import { DomainExplorer } from './components/DomainExplorer';
-import { ProjectCard } from './components/ProjectCard';
+import { ProjectIndex } from './components/ProjectIndex';
+import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { Reveal } from './components/Reveal';
 import { CountUp } from './components/CountUp';
@@ -97,12 +96,8 @@ export function App() {
     if (found) setSelectedProject(found);
   };
 
-  const handleExpSpotlight = (e: React.MouseEvent<HTMLElement>) => {
-    const el = e.currentTarget;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
+  const publicationItem = ACHIEVEMENTS[0];
+  const honorRollItems = ACHIEVEMENTS.slice(1);
 
   return (
     <div id="top">
@@ -255,9 +250,10 @@ export function App() {
         </section>
 
         {/* ============================================================
-            PROJECTS SHOWCASE GROUPED BY ENGINEERING DOMAIN
+            02 / PROJECTS — EDITORIAL MASTER-DETAIL INDEX
             ============================================================ */}
-        <section id="projects" className="section section--bordered">
+        <section id="projects" className="section section--bordered section--relative">
+          <span className="section-watermark" aria-hidden="true">02</span>
           <div className="container">
             <Reveal className="section__header">
               <div>
@@ -269,9 +265,7 @@ export function App() {
                   {activeDomainMeta ? activeDomainMeta.label : 'All Engineering Domains'}
                 </h2>
                 <p className="section__subtitle">
-                  {activeDomainMeta
-                    ? activeDomainMeta.description
-                    : 'Every project links straight to its GitHub repository or live context. Click “Case Study” on any card for architecture diagrams, tech trade-offs, APIs, and technical deep-dives.'}
+                  A clean, scannable archive — hover any row to preview its impact and stack, then click to dive straight into architecture diagrams, trade-offs, APIs, and code.
                 </p>
               </div>
               <span className="stamp">
@@ -312,24 +306,17 @@ export function App() {
               </div>
             </Reveal>
 
-            <div className="projects-grid">
-              {visibleProjects.map((project, idx) => (
-                <Reveal key={project.id} delay={(idx % 2) * 85} className="reveal-stretch">
-                  <ProjectCard
-                    project={project}
-                    pitchMode="engineering"
-                    onInspect={setSelectedProject}
-                  />
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={100}>
+              <ProjectIndex projects={visibleProjects} onInspect={setSelectedProject} />
+            </Reveal>
           </div>
         </section>
 
         {/* ============================================================
-            OBSIDIAN EXPERIENCE BAND (LANDO NORRIS CONTRAST)
+            03 / EXPERIENCE — FULL-WIDTH SCROLL-DRAWN TIMELINE
             ============================================================ */}
-        <section id="experience" className="section section--obsidian">
+        <section id="experience" className="section section--obsidian section--relative">
+          <span className="section-watermark section-watermark--dark" aria-hidden="true">03</span>
           <div className="container">
             <Reveal className="section__header">
               <div>
@@ -344,59 +331,15 @@ export function App() {
               </div>
             </Reveal>
 
-            <div className="exp-timeline">
-              {EXPERIENCES.map((exp, idx) => (
-                <Reveal key={exp.id} delay={idx * 95} className="reveal-stretch">
-                  <article className="exp-card exp-card--spotlight" onMouseMove={handleExpSpotlight}>
-                    <div>
-                      <div className="exp-card__head">
-                        <span className="exp-card__period">{exp.period}</span>
-                        <span className="stamp stamp--volt">{exp.highlightBadge}</span>
-                      </div>
-
-                      <h3 className="exp-card__company">{exp.company}</h3>
-                      <p className="exp-card__role">
-                        {exp.role} · {exp.location}
-                      </p>
-
-                      <ul className="exp-card__bullets">
-                        {exp.bullets.map((b, i) => (
-                          <li key={i}>{b}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                      <div className="tech-row">
-                        {exp.tech.slice(0, 6).map((t) => (
-                          <span key={t} className="tech-tag tech-tag--dark">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      {exp.relatedProjectId && (
-                        <button
-                          type="button"
-                          className="btn btn--ghost-dark btn--sm"
-                          style={{ alignSelf: 'flex-start' }}
-                          onClick={() => openProjectById(exp.relatedProjectId)}
-                        >
-                          <BookOpen size={14} />
-                          Open Project Case Study
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+            <ExperienceTimeline onOpenProject={openProjectById} />
           </div>
         </section>
 
         {/* ============================================================
-            TECHNICAL SKILLS MATRIX
+            04 / TECHNICAL STACK — MINIMALIST EDITORIAL LEDGER
             ============================================================ */}
-        <section id="skills" className="section">
+        <section id="skills" className="section section--relative">
+          <span className="section-watermark" aria-hidden="true">04</span>
           <div className="container">
             <Reveal className="section__header">
               <div>
@@ -406,19 +349,22 @@ export function App() {
                 </span>
                 <h2 className="section__title">Skills organized by layer.</h2>
                 <p className="section__subtitle">
-                  Spanning strong CS fundamentals (DSA, OOP, DBMS, OS, Networks) through modern web, mobile, backend, cloud, and ML stacks.
+                  Strong CS fundamentals (DSA, OOP, DBMS, OS, Networks) paired with modern web, mobile, backend, cloud, and ML stacks.
                 </p>
               </div>
             </Reveal>
 
-            <div className="skills-grid">
+            <div className="skill-ledger">
               {SKILL_GROUPS.map((group, idx) => (
-                <Reveal key={group.title} delay={(idx % 3) * 70} className="reveal-stretch">
-                  <div className="skill-group skill-group--animated">
-                    <h3 className="skill-group__title">{group.title}</h3>
-                    <div className="tech-row">
+                <Reveal key={group.title} delay={idx * 55}>
+                  <div className="skill-ledger__row">
+                    <div className="skill-ledger__left">
+                      <span className="skill-ledger__idx">{String(idx + 1).padStart(2, '0')}</span>
+                      <h3 className="skill-ledger__title">{group.title}</h3>
+                    </div>
+                    <div className="skill-ledger__items">
                       {group.items.map((item) => (
-                        <span key={item} className="tech-tag">
+                        <span key={item} className="skill-ledger__chip">
                           {item}
                         </span>
                       ))}
@@ -431,9 +377,10 @@ export function App() {
         </section>
 
         {/* ============================================================
-            PUBLICATIONS, COMPETITIONS & LEADERSHIP
+            05 / PUBLICATIONS, COMPETITIONS & LEADERSHIP — HONOR ROLL
             ============================================================ */}
-        <section id="achievements" className="section section--bordered">
+        <section id="achievements" className="section section--bordered section--relative">
+          <span className="section-watermark" aria-hidden="true">05</span>
           <div className="container">
             <Reveal className="section__header">
               <div>
@@ -445,61 +392,89 @@ export function App() {
               </div>
             </Reveal>
 
-            <div className="achievements-grid">
-              {ACHIEVEMENTS.map((ach, idx) => (
-                <Reveal
-                  key={ach.id}
-                  delay={(idx % 2) * 85}
-                  className={idx === 0 ? 'ach-reveal-wide' : 'reveal-stretch'}
-                >
-                  <article className={`ach-card ${idx === 0 ? 'ach-card--wide' : ''}`}>
-                    <div className="ach-card__top">
-                      <span className={`stamp ${ach.category === 'Publication' ? 'stamp--volt' : 'stamp--coral'}`}>
-                        <Award size={12} />
-                        {ach.stamp}
-                      </span>
-                      <span className="project-card__year">
-                        {ach.category} · {ach.period}
-                      </span>
+            {/* Featured ICTCon 2025 Research Banner */}
+            <Reveal variant="scale">
+              <article className="pub-banner">
+                <div>
+                  <span className="stamp stamp--volt">
+                    <Award size={12} />
+                    {publicationItem.stamp} · {publicationItem.period}
+                  </span>
+                  <h3 className="pub-banner__title">{publicationItem.title}</h3>
+                  <p className="pub-banner__org">{publicationItem.org}</p>
+                  <p className="pub-banner__detail">{publicationItem.detail}</p>
+                </div>
+
+                <div className="pub-banner__right">
+                  <div className="pub-banner__stats">
+                    <div>
+                      <div className="pub-banner__stat-val">0.9329</div>
+                      <div className="pub-banner__stat-lbl">Dice Score</div>
                     </div>
-                    <h3 className="ach-card__title">{ach.title}</h3>
-                    <div className="ach-card__org">{ach.org}</div>
-                    <p className="ach-card__detail">{ach.detail}</p>
+                    <div>
+                      <div className="pub-banner__stat-val">0.8492</div>
+                      <div className="pub-banner__stat-lbl">IoU Score</div>
+                    </div>
+                    <div>
+                      <div className="pub-banner__stat-val">96.86%</div>
+                      <div className="pub-banner__stat-lbl">Accuracy</div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '1.1rem' }}>
+                    <button
+                      type="button"
+                      className="btn btn--volt btn--sm btn--magnetic"
+                      onClick={() => openProjectById('resdenseatt-unet')}
+                    >
+                      Read Research Case Study
+                      <ArrowUpRight size={14} />
+                    </button>
+                    <a
+                      href="https://github.com/nomulasrivar-dot/ResDenseAtt-UNet-Dental-Segmentation"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn--ghost-dark btn--sm btn--magnetic"
+                    >
+                      <Github size={14} />
+                      View Paper Code
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+
+            {/* Editorial Honor Roll */}
+            <div className="honor-roll">
+              {honorRollItems.map((ach, idx) => (
+                <Reveal key={ach.id} delay={idx * 65}>
+                  <article className="honor-row">
+                    <span className="honor-row__period">{ach.period}</span>
+                    <div className="honor-row__main">
+                      <h3 className="honor-row__title">{ach.title}</h3>
+                      <p className="honor-row__org">
+                        {ach.org} — <span className="honor-row__detail">{ach.detail}</span>
+                      </p>
+                    </div>
+                    <span className="stamp stamp--coral">{ach.stamp}</span>
                   </article>
                 </Reveal>
               ))}
             </div>
 
-            <div
-              style={{
-                marginTop: '1.5rem',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-                gap: '1rem',
-              }}
-            >
-              {PROFILE.education.map((edu, idx) => (
-                <Reveal key={edu.school} delay={idx * 80}>
-                  <div
-                    style={{
-                      background: '#FFFFFF',
-                      border: '1.5px solid #0F1115',
-                      borderRadius: '12px',
-                      padding: '1.1rem 1.25rem',
-                      height: '100%',
-                    }}
-                  >
-                    <div className="eyebrow">Education · {edu.period}</div>
-                    <div style={{ marginTop: '0.35rem', fontWeight: 800, fontSize: '1rem' }}>
-                      {edu.school}
-                    </div>
-                    <div style={{ marginTop: '0.15rem', fontSize: '0.88rem', color: '#343A42' }}>
+            {/* Clean inline education footer strip */}
+            <Reveal delay={100}>
+              <div className="edu-strip">
+                {PROFILE.education.map((edu) => (
+                  <div key={edu.school} className="edu-strip__item">
+                    <span className="eyebrow">Education · {edu.period}</span>
+                    <div className="edu-strip__school">{edu.school}</div>
+                    <div className="edu-strip__degree">
                       {edu.degree} — <strong>{edu.score}</strong>
                     </div>
                   </div>
-                </Reveal>
-              ))}
-            </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
       </main>
