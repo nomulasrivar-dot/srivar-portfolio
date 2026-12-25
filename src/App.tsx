@@ -29,6 +29,7 @@ import { SignatureBanner } from './components/SignatureBanner';
 import { ProjectDeck } from './components/ProjectDeck';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { ProjectDrawer } from './components/ProjectDrawer';
+import { SrivarSignature } from './components/SrivarSignature';
 import { Reveal } from './components/Reveal';
 import { CountUp } from './components/CountUp';
 
@@ -488,13 +489,9 @@ export function App() {
           <Reveal variant="scale">
             <div className="contact-card contact-card--signed">
               {/* subtle low-opacity background watermark signature */}
-              <img
-                src="./signature-white.png"
-                alt=""
-                aria-hidden="true"
-                className="contact-card__wm-sig"
-                draggable={false}
-              />
+              <div className="contact-card__wm-sig" aria-hidden="true">
+                <SrivarSignature color="#F5F1E8" strokeWidth={2.2} />
+              </div>
 
               <div className="contact-card__content">
                 <span className="eyebrow eyebrow--light">
@@ -509,11 +506,11 @@ export function App() {
                 </p>
 
                 <div className="contact-sig-row">
-                  <img
-                    src="./signature-gold.png"
-                    alt="Nomula Srivar Reddy signature"
-                    className="contact-sig-img"
-                    draggable={false}
+                  <SrivarSignature
+                    color="#DAC18A"
+                    accentColor="#F5EFE1"
+                    strokeWidth={2.6}
+                    className="contact-sig-svg"
                   />
                   <span className="contact-sig-caption">Nomula Srivar Reddy · Bengaluru</span>
                 </div>

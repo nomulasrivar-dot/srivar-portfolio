@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SrivarSignature } from './SrivarSignature';
 
 interface WelcomeCurtainProps {
   onComplete: () => void;
@@ -40,11 +41,11 @@ export function WelcomeCurtain({ onComplete }: WelcomeCurtainProps) {
     };
     rafId = requestAnimationFrame(tick);
 
-    const exitTimer = window.setTimeout(() => setPhase('exit'), 1620);
+    const exitTimer = window.setTimeout(() => setPhase('exit'), 1880);
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
       onComplete();
-    }, 2350);
+    }, 2620);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -115,11 +116,12 @@ export function WelcomeCurtain({ onComplete }: WelcomeCurtainProps) {
           <span className="curtain__name-inner">Nomula Srivar Reddy.</span>
         </h2>
         <div className="curtain__sig-wrap" aria-hidden="true">
-          <img
-            src="./signature-gold.png"
-            alt=""
-            className="curtain__sig-img"
-            draggable={false}
+          <SrivarSignature
+            animated
+            color="#DAC18A"
+            accentColor="#F5EFE1"
+            strokeWidth={2.7}
+            className="curtain__sig-svg"
           />
         </div>
         <p className="curtain__roles">
