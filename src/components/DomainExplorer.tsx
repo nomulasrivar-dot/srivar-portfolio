@@ -66,7 +66,7 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
           <rect width="600" height="320" fill="url(#mapGrid)" rx="10" />
 
           {/* decorative orbital rings */}
-          <circle cx="300" cy="160" r="118" fill="none" stroke="rgba(201,242,0,0.12)" strokeDasharray="5 6" />
+          <circle cx="300" cy="160" r="118" fill="none" stroke="rgba(201,242,0,0.14)" strokeDasharray="5 6" className="orbit-spin-slow" />
           <circle cx="300" cy="160" r="68" fill="none" stroke="rgba(255,255,255,0.08)" />
 
           {/* edges connecting domains */}
@@ -83,7 +83,8 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
                 y2={db.nodePos.y * 3.2}
                 stroke={active ? '#C9F200' : 'rgba(255,255,255,0.2)'}
                 strokeWidth={active ? 2.2 : 1.2}
-                strokeDasharray={active ? undefined : '4 4'}
+                strokeDasharray={active ? '8 6' : '4 4'}
+                className={active ? 'edge-flow' : undefined}
               />
             );
           })}
@@ -131,7 +132,10 @@ export function DomainExplorer({ activeDomain, onSelectDomain }: DomainExplorerP
                 }}
               >
                 {isSelected && (
-                  <circle cx={x} cy={y} r="36" fill="rgba(201,242,0,0.16)" stroke="#C9F200" strokeWidth="1.6" />
+                  <>
+                    <circle cx={x} cy={y} r="36" fill="rgba(201,242,0,0.16)" stroke="#C9F200" strokeWidth="1.6" />
+                    <circle cx={x} cy={y} r="36" fill="none" stroke="#C9F200" strokeWidth="1.4" className="node-pulse" />
+                  </>
                 )}
                 <circle
                   cx={x}

@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { ArrowUpRight, BookOpen, Github } from 'lucide-react';
 import { DOMAINS, type PitchMode, type ProjectItem } from '../data/portfolioData';
 import { InlineText } from './InlineText';
@@ -9,15 +10,42 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, pitchMode, onInspect }: ProjectCardProps) {
+  const cardRef = useRef<HTMLElement>(null);
   const activePitch = project.pitch[pitchMode];
   const isVoltBadge =
     project.badge.includes('LIVE') ||
     project.badge.includes('PUBLISHED') ||
     project.badge.includes('HYBRID');
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty('--mx', `${x}px`);
+    el.style.setProperty('--my', `${y}px`);
+    const rx = ((y - rect.height / 2) / (rect.height / 2)) * -1.8;
+    const ry = ((x - rect.width / 2) / (rect.width / 2)) * 1.8;
+    el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+  };
+
+  const handleMouseLeave = () => {
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
+
   return (
-    <article className="project-card">
-      <div>
+    <article
+      ref={cardRef}
+      className="project-card spotlight-card"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="project-card__content">
         <div className="project-card__top">
           <span className={`stamp ${isVoltBadge ? 'stamp--volt' : 'stamp--coral'}`}>
             {project.badge}
@@ -43,7 +71,7 @@ export function ProjectCard({ project, pitchMode, onInspect }: ProjectCardProps)
         </ul>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+      <div className="project-card__content" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
         <div className="project-card__metrics">
           {project.metrics.map((metric) => (
             <div key={metric.label}>
