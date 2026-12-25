@@ -718,7 +718,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Semantic Search & Hybrid RAG Engine',
     subtitle: 'Sourcesys Data Science Internship · Production Retrieval Pipeline',
     role: 'Data Science Intern',
-    period: 'Apr 2026 – Jun 2026',
+    period: 'Feb 2026 – Jul 2026',
     year: '2026',
     type: 'Internship Project',
     badge: 'HYBRID RAG + RERANKING',
@@ -734,7 +734,7 @@ export const PROJECTS: ProjectItem[] = [
     links: {
       github: 'https://github.com/nomulasrivar-dot/Semantic-Search-Engine',
       githubLabel: 'View Repository',
-      paperNote: 'Built during Sourcesys Internship, Bengaluru',
+      paperNote: 'Built during Sourcesys Internship (Remote)',
     },
     pitch: {
       recruiter: {
@@ -1000,8 +1000,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'sourcesys',
     company: 'Sourcesys',
     role: 'Data Science Intern',
-    period: 'Apr 2026 – Jun 2026',
-    location: 'Bengaluru, India',
+    period: 'Feb 2026 – Jul 2026',
+    location: 'Remote',
     kind: 'Internship',
     highlightBadge: 'HYBRID RAG · VECTOR SEARCH',
     tech: ['Hugging Face', 'LangChain', 'Qdrant', 'Cross-Encoder', 'Redis', 'React.js'],
