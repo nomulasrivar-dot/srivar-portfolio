@@ -114,6 +114,14 @@ export function WelcomeCurtain({ onComplete }: WelcomeCurtainProps) {
         <h2 className="curtain__name">
           <span className="curtain__name-inner">Nomula Srivar Reddy.</span>
         </h2>
+        <div className="curtain__sig-wrap" aria-hidden="true">
+          <img
+            src="./signature-volt.png"
+            alt=""
+            className="curtain__sig-img"
+            draggable={false}
+          />
+        </div>
         <p className="curtain__roles">
           Full-Stack <span>✦</span> Backend Systems <span>✦</span> Mobile <span>✦</span> AI / ML
         </p>

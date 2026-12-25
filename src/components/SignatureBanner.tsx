@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Lando-Norris-style scroll-zoom editorial signature statement right above the Projects deck.
- * Smoothly zooms out from bold scale into poised editorial framing as you scroll through it,
- * drawing the rising-path signature flourish alongside "Selected Works."
+ * Scroll-driven official signature sweep & Lando-Norris-style zoom-out banner
+ * right above the Sticky Stacked Project Deck.
+ * Draws the user's real signature left -> right as you scroll down,
+ * gently zooming out into crisp poise above "Selected Works.".
  */
 export function SignatureBanner() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const voltRef = useRef<SVGPathElement>(null);
+  const sigRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,26 +22,22 @@ export function SignatureBanner() {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      // Progress 0 as top enters bottom of viewport, 1 when element centers near 35% of viewport
       const t = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.72)));
       const eased = 1 - Math.pow(1 - t, 3);
 
       if (titleRef.current) {
         const scale = 1.24 - eased * 0.24; // zooms smoothly out into place
-        const opacity = 0.22 + eased * 0.78;
+        const opacity = 0.25 + eased * 0.75;
         titleRef.current.style.transform = `scale(${scale.toFixed(4)})`;
         titleRef.current.style.opacity = opacity.toFixed(3);
       }
-      if (pathRef.current) {
-        const len = 260;
-        pathRef.current.style.strokeDasharray = `${len}`;
-        pathRef.current.style.strokeDashoffset = `${(len * (1 - eased)).toFixed(1)}`;
-      }
-      if (voltRef.current) {
-        const len = 140;
-        const vt = Math.max(0, Math.min(1, (eased - 0.25) / 0.75));
-        voltRef.current.style.strokeDasharray = `${len}`;
-        voltRef.current.style.strokeDashoffset = `${(len * (1 - vt)).toFixed(1)}`;
+      if (sigRef.current) {
+        // Left-to-right pen sweep reveal
+        const st = Math.max(0, Math.min(1, (t - 0.12) / 0.75));
+        const seased = 1 - Math.pow(1 - st, 3);
+        const clipRight = ((1 - seased) * 100).toFixed(2);
+        sigRef.current.style.clipPath = `inset(0 ${clipRight}% 0 0)`;
+        sigRef.current.style.opacity = (0.3 + seased * 0.7).toFixed(3);
       }
     };
 
@@ -64,22 +60,15 @@ export function SignatureBanner() {
       <div className="sig-banner__inner" ref={titleRef}>
         <span className="sig-banner__eyebrow">SIGNATURE ARCHIVE · 2024 — 2026</span>
         <div className="sig-banner__text">Selected Works.</div>
-        <svg className="sig-banner__svg" viewBox="0 0 280 48" fill="none">
-          <path
-            ref={pathRef}
-            d="M10 38C62 18 118 36 174 18C208 7 238 9 266 12"
-            stroke="#0F1115"
-            strokeWidth="2.8"
-            strokeLinecap="round"
+        <div className="sig-banner__sig-box">
+          <img
+            ref={sigRef}
+            src="./signature-dark.png"
+            alt=""
+            className="sig-banner__sig-img"
+            draggable={false}
           />
-          <path
-            ref={voltRef}
-            d="M142 36C182 26 218 22 268 18"
-            stroke="#B4DA00"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-          />
-        </svg>
+        </div>
       </div>
     </div>
   );

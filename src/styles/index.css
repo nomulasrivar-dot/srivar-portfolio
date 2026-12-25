@@ -3078,3 +3078,120 @@ button {
     top: 0;
   }
 }
+
+/* ============================================================================
+   AUTHENTIC SIGNATURE REVEALS & HYPE BUILDER FOOTER
+   ============================================================================ */
+
+.curtain__sig-wrap {
+  margin-top: -0.2rem;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.curtain__sig-img {
+  width: clamp(190px, 30vw, 290px);
+  height: auto;
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  animation: sigSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
+  filter: drop-shadow(0 0 10px rgba(201, 242, 0, 0.32));
+}
+
+@keyframes sigSweep {
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.sig-banner__sig-box {
+  margin-top: -0.25rem;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sig-banner__sig-img {
+  width: clamp(200px, 28vw, 310px);
+  height: auto;
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path, opacity;
+}
+
+.contact-card--signed {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card__wm-sig {
+  position: absolute;
+  right: -4%;
+  bottom: -6%;
+  width: min(560px, 68%);
+  height: auto;
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-3deg);
+}
+
+.contact-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-card__headline {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.contact-card__bio {
+  margin-top: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.66;
+  color: #d4d8df;
+  max-width: 58ch;
+}
+
+.contact-sig-row {
+  margin-top: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contact-sig-img {
+  width: 195px;
+  height: auto;
+  display: block;
+  opacity: 0.92;
+}
+
+.contact-sig-caption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a0a8b4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain__sig-img,
+  .sig-banner__sig-img {
+    clip-path: inset(0 0 0 0) !important;
+  }
+}

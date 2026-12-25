@@ -486,33 +486,37 @@ export function App() {
       <footer id="contact" className="section section--obsidian" style={{ paddingBottom: '2.5rem' }}>
         <div className="container">
           <Reveal variant="scale">
-            <div className="contact-card">
-              <div>
+            <div className="contact-card contact-card--signed">
+              {/* subtle low-opacity background watermark signature */}
+              <img
+                src="./signature-white.png"
+                alt=""
+                aria-hidden="true"
+                className="contact-card__wm-sig"
+                draggable={false}
+              />
+
+              <div className="contact-card__content">
                 <span className="eyebrow eyebrow--light">
                   <span className="eyebrow-dot eyebrow-dot--volt pulse-dot" />
-                  06 / Let&apos;s Connect
+                  06 / The Builder Behind the Code
                 </span>
-                <h2
-                  style={{
-                    marginTop: '0.55rem',
-                    fontSize: 'clamp(1.85rem, 3.6vw, 2.85rem)',
-                    fontWeight: 800,
-                    lineHeight: 1.06,
-                    letterSpacing: '-0.035em',
-                  }}
-                >
-                  Hiring for Software Engineering, Full-Stack, or AI/ML?
+                <h2 className="contact-card__headline">
+                  Still learning. Always shipping.
                 </h2>
-                <p
-                  style={{
-                    marginTop: '0.75rem',
-                    fontSize: '1rem',
-                    color: '#D4D8DF',
-                    maxWidth: '52ch',
-                  }}
-                >
-                  I respond quickly to engineering hiring teams, founders, and recruiters. Reach out directly by email or connect on LinkedIn &amp; GitHub.
+                <p className="contact-card__bio">
+                  Co-founded a 10-minute delivery startup live on Google Play &amp; App Store, engineered concurrency-safe Java &amp; Django backends, built offline-first Kotlin apps, shipped hybrid RAG pipelines at Sourcesys, and published deep learning research at ICTCon 2025. Obsessed with harder problems, cleaner systems, and whatever comes next.
                 </p>
+
+                <div className="contact-sig-row">
+                  <img
+                    src="./signature-volt.png"
+                    alt="Nomula Srivar Reddy signature"
+                    className="contact-sig-img"
+                    draggable={false}
+                  />
+                  <span className="contact-sig-caption">Nomula Srivar Reddy · Bengaluru</span>
+                </div>
 
                 <a href={`mailto:${PROFILE.email}`} className="contact-email">
                   {PROFILE.email}
@@ -530,7 +534,7 @@ export function App() {
                 </div>
               </div>
 
-              <div className="contact-links">
+              <div className="contact-links contact-card__content">
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
