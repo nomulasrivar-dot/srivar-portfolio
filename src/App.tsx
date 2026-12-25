@@ -25,7 +25,8 @@ import { Navbar } from './components/Navbar';
 import { WelcomeCurtain } from './components/WelcomeCurtain';
 import { DomainMarquee } from './components/DomainMarquee';
 import { DomainExplorer } from './components/DomainExplorer';
-import { ProjectIndex } from './components/ProjectIndex';
+import { SignatureBanner } from './components/SignatureBanner';
+import { ProjectDeck } from './components/ProjectDeck';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { Reveal } from './components/Reveal';
@@ -250,11 +251,13 @@ export function App() {
         </section>
 
         {/* ============================================================
-            02 / PROJECTS — EDITORIAL MASTER-DETAIL INDEX
+            02 / PROJECTS — LANDO-STYLE SIGNATURE ZOOM + STICKY DECK
             ============================================================ */}
-        <section id="projects" className="section section--bordered section--relative">
+        <section id="projects" className="section section--bordered section--relative section--sticky-ok">
           <span className="section-watermark" aria-hidden="true">02</span>
           <div className="container">
+            <SignatureBanner />
+
             <Reveal className="section__header">
               <div>
                 <span className="eyebrow">
@@ -262,10 +265,10 @@ export function App() {
                   02 / Selected Projects &amp; Case Studies
                 </span>
                 <h2 className="section__title">
-                  {activeDomainMeta ? activeDomainMeta.label : 'All Engineering Domains'}
+                  {activeDomainMeta ? activeDomainMeta.label : 'One project at a time.'}
                 </h2>
                 <p className="section__subtitle">
-                  A clean, scannable archive — hover any row to preview its impact and stack, then click to dive straight into architecture diagrams, trade-offs, APIs, and code.
+                  Scroll down smoothly — each project glides into full focus with its impact, tech stack, GitHub link, and full Case Study button right in front of you. No hover jumping.
                 </p>
               </div>
               <span className="stamp">
@@ -306,9 +309,7 @@ export function App() {
               </div>
             </Reveal>
 
-            <Reveal delay={100}>
-              <ProjectIndex projects={visibleProjects} onInspect={setSelectedProject} />
-            </Reveal>
+            <ProjectDeck projects={visibleProjects} onInspect={setSelectedProject} />
           </div>
         </section>
 

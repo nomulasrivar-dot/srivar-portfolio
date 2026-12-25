@@ -2728,3 +2728,353 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+   SIGNATURE ZOOM-OUT BANNER + STICKY STACKED PROJECT DECK (LANDO STYLE)
+   Zero hover hijacking — one calm, complete project card visible per scroll stop.
+   ============================================================================ */
+
+.section--sticky-ok {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.sig-banner {
+  padding: 1.5rem 0 2.75rem;
+  text-align: center;
+  overflow: visible;
+}
+
+.sig-banner__inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.sig-banner__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+}
+
+.sig-banner__text {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(3rem, 7.6vw, 6.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.sig-banner__svg {
+  width: min(290px, 72vw);
+  height: auto;
+  margin-top: -0.15rem;
+}
+
+/* Quick-jump index bar */
+.deck-wrapper {
+  position: relative;
+}
+
+.deck-jump {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: 3px 3px 0 rgba(15, 17, 21, 0.08);
+}
+
+.deck-jump__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  padding-left: 0.35rem;
+}
+
+.deck-jump__nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.deck-jump__btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.deck-jump__btn:hover {
+  background: var(--ink);
+  color: var(--volt);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.deck-jump__hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  padding-right: 0.35rem;
+}
+
+/* Sticky stack slots */
+.deck-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  padding-bottom: 3rem;
+}
+
+.deck-slot {
+  position: sticky;
+  top: clamp(86px, 11vh, 112px);
+}
+
+.deck-card {
+  position: relative;
+  border-radius: 22px;
+  padding: clamp(1.5rem, 2.8vw, 2.4rem);
+  overflow: hidden;
+  transform-origin: top center;
+  will-change: transform, filter;
+  transition: box-shadow 0.25s ease;
+}
+
+.deck-card--dark {
+  background: #0f1115;
+  color: #ffffff;
+  border: 1.5px solid #262b35;
+  box-shadow: 0 24px 60px rgba(15, 17, 21, 0.28), 0 0 0 1px rgba(201, 242, 0, 0.08);
+}
+
+.deck-card--light {
+  background: #ffffff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 0 22px 54px rgba(15, 17, 21, 0.14);
+}
+
+.deck-card__wm {
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.4rem);
+  bottom: -0.22em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(6rem, 13vw, 11rem);
+  line-height: 0.85;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.deck-card--dark .deck-card__wm {
+  color: rgba(201, 242, 0, 0.065);
+}
+
+.deck-card--light .deck-card__wm {
+  color: rgba(15, 17, 21, 0.05);
+}
+
+.stamp--dark-coral {
+  background: rgba(209, 63, 50, 0.2);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+.deck-card__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(15, 17, 21, 0.12);
+}
+
+.deck-card--dark .deck-card__top {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.deck-card__counter {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.deck-card--dark .deck-card__counter {
+  color: var(--volt);
+}
+
+.deck-card--light .deck-card__counter {
+  color: var(--ink);
+}
+
+.deck-card__year {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.deck-card__body {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  gap: clamp(1.4rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.deck-card__title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.95rem, 3.4vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+.deck-card__sub {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  opacity: 0.74;
+}
+
+.deck-card__summary {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.62;
+  max-width: 58ch;
+}
+
+.deck-card--dark .deck-card__summary {
+  color: #e4e7ec;
+}
+
+.deck-card--light .deck-card__summary {
+  color: var(--ink-secondary);
+}
+
+.deck-card__actions {
+  margin-top: 1.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.deck-card__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.deck-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.95rem;
+  border-radius: var(--radius-md);
+}
+
+.deck-card--dark .deck-card__metrics {
+  background: #171a21;
+  border: 1px solid #2c313b;
+}
+
+.deck-card--light .deck-card__metrics {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+}
+
+.deck-card__metric-val {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.deck-card--dark .deck-card__metric-val {
+  color: var(--volt);
+}
+
+.deck-card--light .deck-card__metric-val {
+  color: var(--ink);
+}
+
+.deck-card__metric-lbl {
+  margin-top: 0.2rem;
+  font-size: 0.69rem;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.deck-card__domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@media (max-width: 960px) {
+  .deck-card__body {
+    grid-template-columns: 1fr;
+  }
+
+  .deck-slot {
+    top: 78px;
+  }
+}
+
+@media (max-width: 640px) {
+  .deck-jump__hint {
+    display: none;
+  }
+
+  .deck-slot {
+    position: relative;
+    top: 0;
+  }
+
+  .deck-stack {
+    gap: 1.4rem;
+  }
+
+  .deck-card__metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-slot {
+    position: relative;
+    top: 0;
+  }
+}
