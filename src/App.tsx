@@ -199,8 +199,7 @@ export function App() {
                 <div className="dossier__edu-label">Education</div>
                 <div className="dossier__edu-main">{PROFILE.education[0].school}</div>
                 <div className="dossier__edu-sub">
-                  {PROFILE.education[0].degree} · {PROFILE.education[0].period} ·{' '}
-                  {PROFILE.education[0].score}
+                  {PROFILE.education[0].degree} · {PROFILE.education[0].period}
                 </div>
               </div>
 
@@ -470,9 +469,7 @@ export function App() {
                   <div key={edu.school} className="edu-strip__item">
                     <span className="eyebrow">Education · {edu.period}</span>
                     <div className="edu-strip__school">{edu.school}</div>
-                    <div className="edu-strip__degree">
-                      {edu.degree} — <strong>{edu.score}</strong>
-                    </div>
+                    <div className="edu-strip__degree">{edu.degree}</div>
                   </div>
                 ))}
               </div>

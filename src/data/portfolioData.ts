@@ -116,13 +116,11 @@ export const PROFILE = {
       school: 'Amrita Vishwa Vidyapeetham, Bengaluru',
       degree: 'B.Tech in Computer Science and Engineering',
       period: 'Aug 2022 – May 2026',
-      score: 'CGPA: 7.1 / 10',
     },
     {
       school: 'Valley Oak Junior College, Hyderabad',
       degree: 'Telangana State Board Intermediate (MPC)',
       period: '2020 – 2022',
-      score: '96.7%',
     },
   ],
   heroPitch: {
